@@ -1,27 +1,30 @@
-import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Index from "./pages/Index";
-import NotFound from "./pages/NotFound";
-
-const queryClient = new QueryClient();
-
-const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
-      <Toaster />
-      <Sonner />
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
-);
-
-export default App;
+import { useEffect } from 'react';
+import { Toaster } from '@/components/ui/sonner';
+import { TooltipProvider } from '@/components/ui/tooltip';
+import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom';
+import { WorkspaceProvider, useWorkspace } from '@/components/WorkspaceProvider';
+import { WorkspaceLayout } from '@/components/WorkspaceLayout';
+import Index from '@/pages/Index';
+import POS from '@/pages/POS';
+import Catalog from '@/pages/Catalog';
+import Sales from '@/pages/Sales';
+import Customers from '@/pages/Customers';
+import Reports from '@/pages/Reports';
+import Settings from '@/pages/Settings';
+import PlannedModule from '@/pages/PlannedModule';
+import AuthCallback from '@/pages/AuthCallback';
+import NotFound from '@/pages/NotFound';
+function KeyboardNavigation() {
+ const navigate=useNavigate();const {recovery}=useWorkspace();
+ useEffect(()=>{if(recovery)navigate('/auth/callback');},[recovery,navigate]);
+ useEffect(()=>{const handler=(e:KeyboardEvent)=>{if(e.key==='F2'){e.preventDefault();navigate('/pos');}};window.addEventListener('keydown',handler);return()=>window.removeEventListener('keydown',handler);},[navigate]);return null;
+}
+const wrap=(page:React.ReactNode)=><WorkspaceLayout>{page}</WorkspaceLayout>;
+export default function App() {
+ useEffect(()=>{document.documentElement.classList.toggle('dark',localStorage.getItem('nordur-dark')==='true');document.title='Norður POS · Your store, in good hands';},[]);
+ return <TooltipProvider><BrowserRouter><WorkspaceProvider><KeyboardNavigation/><Routes>
+ <Route path="/" element={wrap(<Index/>)}/><Route path="/pos" element={wrap(<POS/>)}/><Route path="/products" element={wrap(<Catalog/>)}/><Route path="/inventory" element={wrap(<Catalog inventory/>)}/><Route path="/sales" element={wrap(<Sales/>)}/><Route path="/customers" element={wrap(<Customers/>)}/><Route path="/reports" element={wrap(<Reports/>)}/><Route path="/settings" element={wrap(<Settings/>)}/>
+ {['purchasing','suppliers','employees','registers','expenses'].map(path=><Route key={path} path={'/'+path} element={wrap(<PlannedModule/>)}/>)}
+ <Route path="/auth/callback" element={<AuthCallback/>}/><Route path="/reset-password" element={<AuthCallback/>}/><Route path="*" element={<NotFound/>}/>
+ </Routes><Toaster richColors position="bottom-right"/></WorkspaceProvider></BrowserRouter></TooltipProvider>;
+}
