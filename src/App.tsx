@@ -9,6 +9,8 @@ import POS from '@/pages/POS';
 import Catalog from '@/pages/Catalog';
 import Sales from '@/pages/Sales';
 import Customers from '@/pages/Customers';
+import Employees from '@/pages/Employees';
+import JoinEmployee from '@/pages/JoinEmployee';
 import Reports from '@/pages/Reports';
 import Settings from '@/pages/Settings';
 import PlannedModule from '@/pages/PlannedModule';
@@ -24,7 +26,8 @@ export default function App() {
  useEffect(()=>{document.documentElement.classList.toggle('dark',localStorage.getItem('nordur-dark')==='true');document.title='Norður POS · Your store, in good hands';},[]);
  return <TooltipProvider><BrowserRouter><WorkspaceProvider><KeyboardNavigation/><Routes>
  <Route path="/" element={wrap(<Index/>)}/><Route path="/pos" element={wrap(<POS/>)}/><Route path="/products" element={wrap(<Catalog/>)}/><Route path="/inventory" element={wrap(<Catalog inventory/>)}/><Route path="/sales" element={wrap(<Sales/>)}/><Route path="/customers" element={wrap(<Customers/>)}/><Route path="/reports" element={wrap(<Reports/>)}/><Route path="/settings" element={wrap(<Settings/>)}/>
- {['purchasing','suppliers','employees','registers','expenses'].map(path=><Route key={path} path={'/'+path} element={wrap(<PlannedModule/>)}/>)}
+ <Route path="/employees" element={wrap(<Employees/>)}/><Route path="/join/:inviteId" element={<JoinEmployee/>}/>
+ {['purchasing','suppliers','registers','expenses'].map(path=><Route key={path} path={'/'+path} element={wrap(<PlannedModule/>)}/>)}
  <Route path="/auth/callback" element={<AuthCallback/>}/><Route path="/reset-password" element={<AuthCallback/>}/><Route path="*" element={<NotFound/>}/>
  </Routes><Toaster richColors position="bottom-right"/></WorkspaceProvider></BrowserRouter></TooltipProvider>;
 }

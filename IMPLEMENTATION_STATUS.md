@@ -16,7 +16,7 @@ No Windows installer, desktop runtime, SQLite database, native hardware driver, 
 
 - English/Icelandic interface resources; ISK whole-króna display; Reykjavík timestamp formatting; light/dark preferences.
 - Supabase email authentication, callback and recovery handling, private workspace setup and owner employee record.
-- Twelve relational tables, tenant RLS on each, explicit role grants, read-only browser table access and permission-checked financial RPCs.
+- Fifteen relational tables, tenant RLS on each, explicit role grants, read-only browser table access and permission-checked financial/employee RPCs.
 - Fictional starter products and explicitly recorded opening inventory; authenticated workspaces contain no seeded sales.
 - Product creation/editing, unique SKU/barcode constraints, explicit product VAT rate, inventory search, low-stock indicators, stock adjustments and movement ledger.
 - Product/barcode POS search, cart quantities, percentage cart discounts, customer attachment and integer/BigInt preview totals.
@@ -25,13 +25,17 @@ No Windows installer, desktop runtime, SQLite database, native hardware driver, 
 - Filtered sales history, snapshot receipt view and browser print stylesheet.
 - Authorized **full** refunds with original VAT reversal, reason, timestamp and optional resellable stock restoration. Refund entry records a ledger event; external payment must be reversed independently.
 - Customer creation/search, optional checksum-valid kennitala and customer purchase totals.
+- Employee management with real roster, generated EMP identifiers, contact details, default-role selection, active/inactive status, assigned locations, filters, pagination, CSV export and per-employee audit history.
+- Email-bound seven-day invitation links, verified-email acceptance, idempotent acceptance, revocation and invitation status. Invitation email delivery is not configured; administrators manually share links.
+- Owner/Administrator-only staff management and private staff-data RLS. Protected owner/self-access; deactivation blocks subsequent POS requests without deleting sales or audit records.
+- Location-assignment checks for POS, inventory/sales reads and refunds. Inventory Manager can manage products/stock and see costs but cannot administer employees or change settings.
 - Business/receipt-footer/manual-payment settings, setting audit records, read-only audit history and JSON configuration export.
 - VAT/profit report using sale snapshots and dated refunds; custom periods, two-month presets, UTF-8 formula-safe CSV exports.
 - Dashboard date presets, sales charts, payment distribution, top products, inventory alerts and receipt links. Anonymous charts are clearly labelled sample data.
 
 ## Not completed
 
-Phase 1 is partial: there is no employee administration, custom-role/permission editor, location administration, granular settings editor or offline authentication. Products currently use category/brand/variant text rather than full normalized master entities. One initial location is selected by checkout; multi-location database ownership is present, but operational multi-location selection/synchronization is not complete.
+Phase 1 is partial: web employee administration is implemented, but there is no custom-role/permission editor, location administration, granular settings editor, register assignment, PIN login or offline authentication. Products currently use category/brand/variant text rather than full normalized master entities. Checkout selects the first authorized assigned location by code (the owner has access to all locations). No register/location selector or inter-PC synchronization is implemented.
 
 No split payments, partial refunds, exchanges, holds, line discounts/price overrides, manager approvals, shift/register cash ledger, purchasing/receiving, supplier management, stock counts/transfers, customer groups, gift cards, store credit, loyalty, expenses, CSV imports, accounting mappings/export, email receipts, label printing, configuration import, native customer display or backup/restore. Navigation for unstarted modules explicitly says **Not implemented**; it contains no fake CRUD controls.
 
@@ -134,3 +138,18 @@ External terminal, email, accounting and cloud-backup adapters remain separate o
 ## Build verification
 
 Project-wide TypeScript checks: PASS. Vite production build: PASS. Client error-log snapshot: no recorded errors (not an interaction test). Database check: all twelve application tables have RLS enabled; zero test users, test workspaces, sales or refunds remained after rollback-isolated verification. Native/browser acceptance remains as documented above.
+
+## Employee module verification
+
+Executed `public.pos_staff_verification()` in rollback-isolated PostgreSQL fixtures. All 22 checks below returned PASS for backend behavior only:
+
+- Owner provisioning; invitation idempotency; duplicate email rejection; changed-invitation-payload rejection.
+- Wrong-email and unverified-email rejection; acceptance and replay produce one employee; expired/revoked invitation rejection.
+- Cashier management denial; authenticated-role RLS prevents private roster, invitations and staff audit disclosure.
+- Cross-workspace employee and location changes rejected; unassigned location hidden by RLS; existing workspace membership cannot be moved through an invite.
+- Owner protection; self-access protection; administrator roster retrieval; Inventory Manager stock permission.
+- Deactivation blocks checkout and preserves original sales and before/after audit; verified account email changes synchronize employee contact and create audit history.
+
+Existing POS/VAT backend regression suite was rerun and retained its documented results; partial refunds, split payments and shift reconciliation remain unimplemented, and receipt-printing acceptance remains unverified. Zero test accounts and test invitations remained after rollback; all 15 public application tables have RLS.
+
+Project-wide TypeScript check: PASS. Vite production build after employee implementation: PASS. Browser signup/email delivery/interaction acceptance has not been executed, so no end-to-end browser PASS is claimed. This does not change any Windows acceptance status.
