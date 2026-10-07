@@ -1,0 +1,37 @@
+{
+  "appId": "com.nordurpos.desktop",
+  "asar": true,
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    ".desktop-build/desktop/**/*.cjs",
+    "!.desktop-build/desktop/**/*.test.cjs",
+    "!.desktop-build/desktop/runtime-probe.cjs",
+    "!.desktop-build/desktop/verify-windows.cjs",
+    "package.json"
+  ],
+  "npmRebuild": false,
+  "nsis": {
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "deleteAppDataOnUninstall": false,
+    "oneClick": false,
+    "perMachine": false,
+    "runAfterFinish": true
+  },
+  "productName": "Norður POS",
+  "win": {
+    "artifactName": "NordurPOS-Setup-${version}-x64.${ext}",
+    "target": [
+      {
+        "arch": [
+          "x64"
+        ],
+        "target": "nsis"
+      }
+    ]
+  }
+}

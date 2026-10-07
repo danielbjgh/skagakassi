@@ -22,6 +22,8 @@ Available packages and libraries:
 
 - Read WINDOWS_POS_SPECIFICATION.md for the mandatory product architecture and configuration requirements; IMPLEMENTATION_STATUS.md records actual delivery/test evidence separately.
 - Production target: installable Windows desktop app with bundled runtime, same-PC SQLite pos.db, local authentication/configuration/backups and offline core workflows. The existing Supabase web edition is not a substitute for this target.
+- Desktop architecture: Electron host/sandboxed preload and local business logic in src/desktop; independent native interface in src/pages/DesktopFoundation.tsx, selected in src/main.tsx without initializing the Supabase web application. See WINDOWS_FOUNDATION.md for packaging and delivery boundaries.
+- Keep database/filesystem authorization in privileged local code behind fixed typed IPC. Desktop source compiles separately with tsconfig.desktop.json. Verify built-in SQLite support in the actual Electron runtime before installer packaging; Node-only tests are insufficient.
 - Customer display is optional, locally driven, monitor-selectable, privacy-limited and administrator-configurable; its absence must never block checkout.
 - Prefer administrator configuration over hard-coded store behavior. Protect completed sales/refunds, historical VAT/prices, closed shifts and audit history from silent edits.
 - Preserve existing data. Never claim installers, native hardware, offline operation, integrations or compliance are verified by web-preview/backend tests; require actual Windows acceptance evidence.

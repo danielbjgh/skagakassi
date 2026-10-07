@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&display=swap');
+@import '@fontsource-variable/dm-sans';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -7,7 +7,7 @@
  :root { --background: 150 12% 97%; --foreground: 158 18% 17%; --card: 0 0% 100%; --card-foreground: 158 18% 17%; --popover: 0 0% 100%; --popover-foreground: 158 18% 17%; --primary: 186 89% 29%; --primary-foreground: 0 0% 100%; --secondary: 150 15% 94%; --secondary-foreground: 158 18% 25%; --muted: 150 12% 95%; --muted-foreground: 158 7% 48%; --accent: 170 20% 94%; --accent-foreground: 186 89% 29%; --destructive: 0 70% 51%; --destructive-foreground: 0 0% 100%; --border: 150 12% 90%; --input: 150 12% 88%; --ring: 186 89% 29%; --radius: .75rem; --chart-grid:#edf1ef; }
  .dark { --background: 174 17% 10%; --foreground: 150 15% 92%; --card: 170 15% 13%; --card-foreground: 150 15% 92%; --popover: 170 15% 13%; --popover-foreground: 150 15% 92%; --primary: 181 57% 47%; --primary-foreground: 172 20% 8%; --secondary: 170 14% 20%; --secondary-foreground: 150 15% 92%; --muted: 170 14% 18%; --muted-foreground: 160 9% 64%; --accent: 170 14% 20%; --accent-foreground: 181 57% 62%; --border: 170 12% 23%; --input: 170 12% 28%; --ring: 181 57% 47%; --chart-grid:#2b3935; }
  * { @apply border-border; }
- body { @apply bg-background text-foreground antialiased; font-family:'DM Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
+ body { @apply bg-background text-foreground antialiased; font-family:'DM Sans Variable',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; }
  button,input,select { font-family:inherit; }
  button { -webkit-tap-highlight-color:transparent; }
  input[type=number] { font-variant-numeric: tabular-nums; }

@@ -29,3 +29,7 @@ dist-ssr
 /playwright/.cache/
 .last-run.json
 .dyad/
+
+# Generated desktop binaries and installer candidates
+/.desktop-build/
+/release/

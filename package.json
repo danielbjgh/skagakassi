@@ -1,5 +1,6 @@
 {
   "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.0.0",
     "@hookform/resolvers": "^3.9.0",
     "@radix-ui/react-accordion": "^1.2.0",
     "@radix-ui/react-alert-dialog": "^1.1.1",
@@ -28,6 +29,9 @@
     "@radix-ui/react-toggle": "^1.1.0",
     "@radix-ui/react-toggle-group": "^1.1.0",
     "@radix-ui/react-tooltip": "^1.1.4",
+    "@supabase/auth-ui-react": "^0.4.7",
+    "@supabase/auth-ui-shared": "^0.1.8",
+    "@supabase/supabase-js": "^2.99.1",
     "@tanstack/react-query": "^5.56.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -48,20 +52,19 @@
     "tailwind-merge": "^2.5.2",
     "tailwindcss-animate": "^1.0.7",
     "vaul": "^0.9.3",
-    "zod": "^3.25.0",
-    "@supabase/supabase-js": "^2.99.1",
-    "@supabase/auth-ui-react": "^0.4.7",
-    "@supabase/auth-ui-shared": "^0.1.8"
+    "zod": "^3.25.0"
   },
   "devDependencies": {
     "@dyad-sh/react-vite-component-tagger": "^0.9.0",
     "@eslint/js": "^9.9.0",
     "@tailwindcss/typography": "^0.5.15",
-    "@types/node": "^22.5.5",
+    "@types/node": "^24.0.0",
     "@types/react": "^19.2.8",
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react-swc": "^4.3.0",
     "autoprefixer": "^10.4.20",
+    "electron": "^40.0.0",
+    "electron-builder": "^26.0.12",
     "eslint": "^9.9.0",
     "eslint-plugin-react-hooks": "^5.1.0-rc.0",
     "eslint-plugin-react-refresh": "^0.4.9",
@@ -72,15 +75,18 @@
     "typescript-eslint": "^8.0.1",
     "vite": "^8.0.0"
   },
-  "name": "vite_react_shadcn_ts",
+  "main": ".desktop-build/desktop/main.cjs",
+  "name": "nordur-pos",
   "private": true,
   "scripts": {
-    "build": "vite build",
+    "build": "vite build && tsc -p tsconfig.desktop.json && node --test .desktop-build/desktop/local-store.test.cjs .desktop-build/desktop/retail-store.test.cjs && node .desktop-build/desktop/verify-windows.cjs",
+    "build:desktop": "vite build && tsc -p tsconfig.desktop.json",
     "build:dev": "vite build --mode development",
     "dev": "vite",
     "lint": "eslint .",
+    "package:windows": "npm run build:desktop && node --test .desktop-build/desktop/local-store.test.cjs .desktop-build/desktop/retail-store.test.cjs && node .desktop-build/desktop/verify-windows.cjs --require-windows",
     "preview": "vite preview"
   },
   "type": "module",
-  "version": "0.0.0"
+  "version": "0.1.0"
 }

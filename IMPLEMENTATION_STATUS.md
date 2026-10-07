@@ -4,13 +4,27 @@
 
 [WINDOWS_POS_SPECIFICATION.md](./WINDOWS_POS_SPECIFICATION.md) defines the mandatory Windows, same-computer SQLite, offline-operation, customer-display and administrator-configuration requirements. Those requirements supersede conflicting earlier product design choices. This file describes delivered capabilities and evidence only; it does not relax the production requirements.
 
-The specification update does not deliver a native runtime or installer and does not change any existing financial data or test results. All 51 Windows acceptance steps below remain **NOT IMPLEMENTED**.
+The repository contains the desktop foundation and local retail phase described in [WINDOWS_FOUNDATION.md](./WINDOWS_FOUNDATION.md) and [LOCAL_RETAIL.md](./LOCAL_RETAIL.md). A real Windows NSIS candidate has now been built and the actual Electron runtime probe passed. Clean-install/offline-reboot/GUI/hardware acceptance and public distribution remain unexecuted. This is not a production Windows acceptance PASS.
 
 ## Delivery boundary
 
-This repository currently delivers a **web workspace**, backed by Supabase/PostgreSQL. It is **not** the approved offline Windows/SQLite production product. Supabase is not presented as its primary production database. Internet is required to authenticate, read and save this web workspace. Browser storage contains only authentication and presentation preferences, not a financial database.
+The running preview remains the **Supabase/PostgreSQL web edition**. The native branch uses same-PC SQLite and does not initialize cloud authentication. Web accounts/data are not copied, overwritten or silently synchronized with the local database.
 
-No Windows installer, desktop runtime, SQLite database, native hardware driver, certified payment integration or legal certification has been delivered. Do not deploy this edition as the specified offline commercial POS.
+Local source implements owner authentication, setup/configuration/audit/backups, product/stock administration, registers/shifts/cash, atomic checkout, original receipt snapshots/native manual print commands, full reversals/linked replacement sales, suppliers, purchasing/partial receiving and expenses/reversals. Current native scope is **one location and the local owner account**, cash and explicitly confirmed manual external payments. Employee/custom roles, partial refunds, split payments, customers/credit/loyalty, provider payments, live customer display, advanced receipt layout/auto-print, full accounting/reports and backup restore remain unfinished. Drawer/terminal switches remain unconfigured preferences, not working adapters. Do not deploy as the complete specified commercial POS.
+
+## Executed native/software verification
+
+- Project-wide renderer TypeScript: **PASS**.
+- Production build and strict desktop TypeScript compilation: **PASS**.
+- Foundation SQLite tests: **16/16 PASS**. Retail SQLite tests: **19/19 PASS**. Total **35/35 PASS** in the build machine's Node runtime. Covers authorization, atomicity, Unicode/hashing/reopen/lockout, protected configuration/history, safe receipt HTML, inclusive VAT/change, stale values, idempotency, multi-line rollback, negative-stock policy, closed shifts, reversals/replacement links, supplier snapshots, partial receiving, expenses, two-connection version/open-shift guards and preserving migration backups.
+- Actual Windows Electron probe: **PASS** with **Electron 40.10.6 / embedded Node 24.15.0**. Executed local setup/login, product/stock creation, shift opening, cash checkout (349 kr., 35 kr. VAT, 51 kr. change), inventory effects, SQLite backup/integrity and re-login inside the real Electron main runtime. This is not a renderer/GUI or physical hardware test.
+- Actual Windows x64 NSIS candidate build: **PASS**, electron-builder **26.15.3**, Windows build host reported **10.0.26300**. Candidate **NordurPOS-Setup-0.1.0-x64.exe**, SHA-256 **90fc3b8d5c5a492eb935f70478591a544189adfd3365223d52b2a10b852e7239**. See [WINDOWS_BUILD_EVIDENCE.md](./WINDOWS_BUILD_EVIDENCE.md).
+- The candidate was generated in an **isolated verification workspace**, not a retained/public application download. Signing-tool invocation appeared in build output, but no trusted publisher certificate/identity or signature acceptance was verified. No signing PASS is claimed.
+- Clean installer execution, installed GUI workflows, no-development-tools launch, offline Windows reboot, actual receipt output, scanner/drawer/second-monitor/disconnection/terminal behavior, installed update/uninstall preservation: **NOT EXECUTED**.
+- Bundled DM Sans assets and independent native UI chunk are present. Build-only test/probe/packager scripts are excluded from the store-owner package.
+- Native audit screen currently shows the latest 100 entries; all records remain stored. Full audit pagination/export and large-dataset performance remain future work.
+
+Web data was preserved. All automated test identities/data lived in temporary fixtures and were removed by test/probe cleanup.
 
 ## Working web scope
 
@@ -33,7 +47,7 @@ No Windows installer, desktop runtime, SQLite database, native hardware driver, 
 - VAT/profit report using sale snapshots and dated refunds; custom periods, two-month presets, UTF-8 formula-safe CSV exports.
 - Dashboard date presets, sales charts, payment distribution, top products, inventory alerts and receipt links. Anonymous charts are clearly labelled sample data.
 
-## Not completed
+## Web-edition limitations (separate from the local retail phase)
 
 Phase 1 is partial: web employee administration is implemented, but there is no custom-role/permission editor, location administration, granular settings editor, register assignment, PIN login or offline authentication. Products currently use category/brand/variant text rather than full normalized master entities. Checkout selects the first authorized assigned location by code (the owner has access to all locations). No register/location selector or inter-PC synchronization is implemented.
 
@@ -67,61 +81,61 @@ Additional executed backend checks: insufficient-stock rejection PASS; cashier u
 
 ## Windows acceptance checklist
 
-Every Windows test is **NOT IMPLEMENTED** for this edition. Web counterparts are not evidence of Windows acceptance.
+The full clean-install/GUI/offline-reboot/hardware acceptance scenarios below are **NOT EXECUTED**. This does not mean every underlying feature is unimplemented: the separately scoped Node/Electron/installer evidence above covers implemented software behavior, not these acceptance scenarios.
 
 | # | Required Windows acceptance test | Status |
 |---|---|---|
-| 1 | Download Windows installer | NOT IMPLEMENTED |
-| 2 | Install on clean Windows PC | NOT IMPLEMENTED |
-| 3 | Launch without development tools | NOT IMPLEMENTED |
-| 4 | Complete native first-run setup | NOT IMPLEMENTED |
-| 5 | Verify local pos.db | NOT IMPLEMENTED |
-| 6 | Create products in Windows app | NOT IMPLEMENTED |
-| 7 | Create inventory in Windows app | NOT IMPLEMENTED |
-| 8 | Configure barcode scanner | NOT IMPLEMENTED |
-| 9 | Configure receipt printer | NOT IMPLEMENTED |
-| 10 | Enable customer display | NOT IMPLEMENTED |
-| 11 | Connect second monitor | NOT IMPLEMENTED |
-| 12 | Select monitor | NOT IMPLEMENTED |
-| 13 | Open native POS | NOT IMPLEMENTED |
-| 14 | Cashier screen on primary monitor | NOT IMPLEMENTED |
-| 15 | Customer screen on second monitor | NOT IMPLEMENTED |
-| 16 | Scan product on native POS | NOT IMPLEMENTED |
-| 17 | Immediate customer-display cart | NOT IMPLEMENTED |
-| 18 | Change native cart quantity | NOT IMPLEMENTED |
-| 19 | Customer-display quantity update | NOT IMPLEMENTED |
-| 20 | Apply discount on native POS | NOT IMPLEMENTED |
-| 21 | Customer-display discount update | NOT IMPLEMENTED |
-| 22 | Complete native cash payment | NOT IMPLEMENTED |
-| 23 | Thank-you display | NOT IMPLEMENTED |
-| 24 | Display change | NOT IMPLEMENTED |
-| 25 | Return display to idle | NOT IMPLEMENTED |
-| 26 | Disable display without stopping POS | NOT IMPLEMENTED |
-| 27 | Continue checkout with display disabled | NOT IMPLEMENTED |
-| 28 | Re-enable display | NOT IMPLEMENTED |
-| 29 | Persist display settings | NOT IMPLEMENTED |
-| 30 | Disconnect internet | NOT IMPLEMENTED |
-| 31 | Restart Windows offline | NOT IMPLEMENTED |
-| 32 | Launch POS offline | NOT IMPLEMENTED |
-| 33 | Offline employee login | NOT IMPLEMENTED |
-| 34 | Open shift offline | NOT IMPLEMENTED |
-| 35 | Scan products offline | NOT IMPLEMENTED |
-| 36 | Complete offline cash sale | NOT IMPLEMENTED |
-| 37 | Print native receipt offline | NOT IMPLEMENTED |
-| 38 | Verify sale in SQLite | NOT IMPLEMENTED |
-| 39 | Verify local inventory | NOT IMPLEMENTED |
-| 40 | Generate dagsuppgjör offline | NOT IMPLEMENTED |
-| 41 | Generate VSK report offline | NOT IMPLEMENTED |
-| 42 | Edit local settings | NOT IMPLEMENTED |
-| 43 | Restart native app | NOT IMPLEMENTED |
-| 44 | Persist local settings | NOT IMPLEMENTED |
-| 45 | Preserve local history after settings change | NOT IMPLEMENTED |
-| 46 | Create local backup | NOT IMPLEMENTED |
-| 47 | Verify backup integrity | NOT IMPLEMENTED |
-| 48 | Install native update | NOT IMPLEMENTED |
-| 49 | Preserve SQLite after update | NOT IMPLEMENTED |
-| 50 | Preserve settings after update | NOT IMPLEMENTED |
-| 51 | Preserve display settings after update | NOT IMPLEMENTED |
+| 1 | Download Windows installer | NOT EXECUTED |
+| 2 | Install on clean Windows PC | NOT EXECUTED |
+| 3 | Launch without development tools | NOT EXECUTED |
+| 4 | Complete native first-run setup | NOT EXECUTED |
+| 5 | Verify local pos.db | NOT EXECUTED |
+| 6 | Create products in Windows app | NOT EXECUTED |
+| 7 | Create inventory in Windows app | NOT EXECUTED |
+| 8 | Configure barcode scanner | NOT EXECUTED |
+| 9 | Configure receipt printer | NOT EXECUTED |
+| 10 | Enable customer display | NOT EXECUTED |
+| 11 | Connect second monitor | NOT EXECUTED |
+| 12 | Select monitor | NOT EXECUTED |
+| 13 | Open native POS | NOT EXECUTED |
+| 14 | Cashier screen on primary monitor | NOT EXECUTED |
+| 15 | Customer screen on second monitor | NOT EXECUTED |
+| 16 | Scan product on native POS | NOT EXECUTED |
+| 17 | Immediate customer-display cart | NOT EXECUTED |
+| 18 | Change native cart quantity | NOT EXECUTED |
+| 19 | Customer-display quantity update | NOT EXECUTED |
+| 20 | Apply discount on native POS | NOT EXECUTED |
+| 21 | Customer-display discount update | NOT EXECUTED |
+| 22 | Complete native cash payment | NOT EXECUTED |
+| 23 | Thank-you display | NOT EXECUTED |
+| 24 | Display change | NOT EXECUTED |
+| 25 | Return display to idle | NOT EXECUTED |
+| 26 | Disable display without stopping POS | NOT EXECUTED |
+| 27 | Continue checkout with display disabled | NOT EXECUTED |
+| 28 | Re-enable display | NOT EXECUTED |
+| 29 | Persist display settings | NOT EXECUTED |
+| 30 | Disconnect internet | NOT EXECUTED |
+| 31 | Restart Windows offline | NOT EXECUTED |
+| 32 | Launch POS offline | NOT EXECUTED |
+| 33 | Offline employee login | NOT EXECUTED |
+| 34 | Open shift offline | NOT EXECUTED |
+| 35 | Scan products offline | NOT EXECUTED |
+| 36 | Complete offline cash sale | NOT EXECUTED |
+| 37 | Print native receipt offline | NOT EXECUTED |
+| 38 | Verify sale in SQLite | NOT EXECUTED |
+| 39 | Verify local inventory | NOT EXECUTED |
+| 40 | Generate dagsuppgjör offline | NOT EXECUTED |
+| 41 | Generate VSK report offline | NOT EXECUTED |
+| 42 | Edit local settings | NOT EXECUTED |
+| 43 | Restart native app | NOT EXECUTED |
+| 44 | Persist local settings | NOT EXECUTED |
+| 45 | Preserve local history after settings change | NOT EXECUTED |
+| 46 | Create local backup | NOT EXECUTED |
+| 47 | Verify backup integrity | NOT EXECUTED |
+| 48 | Install native update | NOT EXECUTED |
+| 49 | Preserve SQLite after update | NOT EXECUTED |
+| 50 | Preserve settings after update | NOT EXECUTED |
+| 51 | Preserve display settings after update | NOT EXECUTED |
 
 ## Required production architecture (not yet delivered)
 

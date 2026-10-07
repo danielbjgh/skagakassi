@@ -1,5 +1,9 @@
-import { createRoot } from "react-dom/client";
-import App from "./App.tsx";
-import "./globals.css";
+import { createRoot } from 'react-dom/client';
+import type { DesktopAPI } from './lib/desktop-api';
+import './globals.css';
 
-createRoot(document.getElementById("root")!).render(<App />);
+const desktop: DesktopAPI | undefined = window.nordurDesktop;
+const application = desktop ? import('./pages/DesktopFoundation') : import('./App');
+application.then(({ default: Application }) => {
+  createRoot(document.getElementById('root')!).render(<Application />);
+});
