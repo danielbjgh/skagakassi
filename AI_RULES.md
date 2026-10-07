@@ -17,3 +17,11 @@ Available packages and libraries:
 - You ALREADY have ALL the shadcn/ui components and their dependencies installed. So you don't need to install them again.
 - You have ALL the necessary Radix UI components installed.
 - Use prebuilt components from the shadcn/ui library after importing them. Note that these files shouldn't be edited, so make new components if you need to change them.
+
+# POS Production Requirements
+
+- Read WINDOWS_POS_SPECIFICATION.md for the mandatory product architecture and configuration requirements; IMPLEMENTATION_STATUS.md records actual delivery/test evidence separately.
+- Production target: installable Windows desktop app with bundled runtime, same-PC SQLite pos.db, local authentication/configuration/backups and offline core workflows. The existing Supabase web edition is not a substitute for this target.
+- Customer display is optional, locally driven, monitor-selectable, privacy-limited and administrator-configurable; its absence must never block checkout.
+- Prefer administrator configuration over hard-coded store behavior. Protect completed sales/refunds, historical VAT/prices, closed shifts and audit history from silent edits.
+- Preserve existing data. Never claim installers, native hardware, offline operation, integrations or compliance are verified by web-preview/backend tests; require actual Windows acceptance evidence.

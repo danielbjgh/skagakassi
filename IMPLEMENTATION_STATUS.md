@@ -1,5 +1,11 @@
 # Norður POS — implementation and verification status
 
+## Authoritative production requirements
+
+[WINDOWS_POS_SPECIFICATION.md](./WINDOWS_POS_SPECIFICATION.md) defines the mandatory Windows, same-computer SQLite, offline-operation, customer-display and administrator-configuration requirements. Those requirements supersede conflicting earlier product design choices. This file describes delivered capabilities and evidence only; it does not relax the production requirements.
+
+The specification update does not deliver a native runtime or installer and does not change any existing financial data or test results. All 51 Windows acceptance steps below remain **NOT IMPLEMENTED**.
+
 ## Delivery boundary
 
 This repository currently delivers a **web workspace**, backed by Supabase/PostgreSQL. It is **not** the approved offline Windows/SQLite production product. Supabase is not presented as its primary production database. Internet is required to authenticate, read and save this web workspace. Browser storage contains only authentication and presentation preferences, not a financial database.
