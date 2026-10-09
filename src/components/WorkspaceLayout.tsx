@@ -8,9 +8,10 @@ import { AuthDialog } from './AuthDialog';
 import { supabase } from '@/integrations/supabase/client';
 import type { TranslationKey } from '@/lib/i18n';
 import { roleTranslation } from '@/lib/employees';
+import SkagaKassiLogo from './SkagaKassiLogo';
 const main = [{key:'dashboard',path:'/',icon:LayoutDashboard},{key:'pos',path:'/pos',icon:ShoppingBasket},{key:'sales',path:'/sales',icon:ReceiptText}];
 const manage = [{key:'products',path:'/products',icon:Package},{key:'inventory',path:'/inventory',icon:Boxes},{key:'purchasing',path:'/purchasing',icon:Truck},{key:'suppliers',path:'/suppliers',icon:ContactRound},{key:'customers',path:'/customers',icon:Users},{key:'employees',path:'/employees',icon:BadgeCheck},{key:'registers',path:'/registers',icon:Monitor},{key:'expenses',path:'/expenses',icon:Wallet},{key:'reports',path:'/reports',icon:ChartNoAxesCombined}];
-export function Brand({small=false}:{small?:boolean}) { return <div className="flex items-center gap-2.5"><div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M5 8h14l1 12H4L5 8Z" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round"/><path d="M8 8V6a4 4 0 0 1 8 0v2" stroke="currentColor" strokeWidth="1.7"/><path d="m9 16 3-5 3 5-3-1-3 1Z" fill="currentColor"/></svg></div>{!small&&<span className="text-[25px] font-semibold tracking-[-1.3px]">Skaga<span className="ml-1.5 align-middle text-[9px] font-semibold tracking-[.12em] text-primary">Kassi</span></span>}</div>; }
+export function Brand({small=false}:{small?:boolean}) { return <SkagaKassiLogo className={small ? 'w-24' : 'w-44'} />; }
 export function WorkspaceLayout({children}:{children:ReactNode}) {
  const {t,language,setLanguage,demo,workspace,session,setAuthOpen,products,loading,dataError,refresh,employee} = useWorkspace();
  const [mobile,setMobile]=useState(false); const [alerts,setAlerts]=useState(false); const [globalSearch,setGlobalSearch]=useState('');
@@ -21,7 +22,7 @@ export function WorkspaceLayout({children}:{children:ReactNode}) {
  return <div className="min-h-screen bg-background">
   {mobile&&<button className="fixed inset-0 z-40 bg-slate-900/30 lg:hidden" onClick={()=>setMobile(false)} aria-label={t('close')}/>}
   <aside className={`fixed bottom-0 left-0 top-0 z-50 flex w-[232px] flex-col border-r bg-card transition-transform lg:translate-x-0 ${mobile?'translate-x-0':'-translate-x-full'}`}>
-   <div className="flex h-[85px] shrink-0 items-center justify-between px-6"><Brand/><button className="lg:hidden" onClick={()=>setMobile(false)}><X size={18}/></button></div>
+   <div className="flex h-28 shrink-0 items-center justify-between gap-2 px-4"><Brand/><button className="shrink-0 lg:hidden" onClick={()=>setMobile(false)}><X size={18}/></button></div>
    <button className="mx-4 mb-5 flex items-center gap-3 rounded-xl border bg-background/70 p-3 text-left" onClick={()=>demo?setAuthOpen(true):navigate('/settings')}><div className="flex h-9 w-9 items-center justify-center rounded-lg border bg-card"><Store size={18} className="text-primary"/></div><div className="min-w-0 flex-1"><p className="truncate text-[12px] font-semibold">{workspace?.name||'Skaga Verslun'}</p><p className="mt-0.5 text-[10px] text-muted-foreground">{t('store')}</p></div><ChevronDown size={14} className="text-muted-foreground"/></button>
    <nav className="flex-1 space-y-1 overflow-y-auto px-3">{main.map(link)}<p className="pb-2 pl-3 pt-5 text-[9px] font-semibold tracking-[.14em] text-muted-foreground">{t('management')}</p>{manage.map(link)}<div className="py-2"><div className="border-t"/></div>{link({key:'settings',path:'/settings',icon:Settings2})}</nav>
    <div className="px-5 pb-3 pt-4"><button onClick={()=>navigate('/settings?section=system')} className="flex w-full items-center gap-2.5 text-xs text-muted-foreground hover:text-primary"><CircleHelp size={17}/>{t('help')}<ArrowUpRight size={13} className="ml-auto"/></button></div>

@@ -8,8 +8,9 @@ import { useWorkspace } from './WorkspaceProvider';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from './ui/dialog';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
-import { Store, ArrowRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { toast } from 'sonner';
+import SkagaKassiLogo from './SkagaKassiLogo';
 
 export function AuthDialog() {
   const { authOpen, setAuthOpen, t, language, session, workspace, employee, pendingInvitations, loading, refresh, recovery } = useWorkspace();
@@ -31,7 +32,7 @@ export function AuthDialog() {
     <Dialog open={authOpen || setup} onOpenChange={open => { if (!setup) setAuthOpen(open); }}>
       <DialogContent className="max-w-md rounded-2xl p-8">
         <DialogHeader>
-          <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary"><Store size={25}/></div>
+          <SkagaKassiLogo className="mx-auto mb-4 w-64 sm:mx-0" />
           <DialogTitle className="text-2xl tracking-tight">{t(awaiting ? 'staffAwaiting' : setup ? 'startStore' : 'welcome')}</DialogTitle>
           <DialogDescription>{t(awaiting ? 'staffJoinHelp' : setup ? 'setupSub' : 'authSub')}</DialogDescription>
         </DialogHeader>
