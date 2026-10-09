@@ -154,7 +154,7 @@ else {
     backupTimer = setInterval(scheduledBackup, 60 * 60_000);
   }).catch(error => {
     console.error('[desktop] Startup failed', error);
-    dialog.showErrorBox('Norður POS gat ekki ræst', 'Gagnagrunnur var ekki yfirskrifaður. ' + (error instanceof Error ? error.message : String(error)));
+    dialog.showErrorBox('Skaga Kassi gat ekki ræst', 'Gagnagrunnur var ekki yfirskrifaður. ' + (error instanceof Error ? error.message : String(error)));
     app.quit();
   });
   app.on('window-all-closed', () => app.quit());

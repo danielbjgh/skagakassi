@@ -60,7 +60,7 @@ export default function DesktopFoundation() {
   }, [state?.user?.id, state?.settings?.security.idleMinutes]);
   const dirty = !!state?.settings && JSON.stringify(draft) !== JSON.stringify(state.settings);
   const notification = notice && <div role={notice.error ? 'alert' : 'status'} className={`mb-5 break-words rounded-2xl border p-4 text-sm leading-relaxed ${notice.error ? 'border-red-200 bg-red-50 text-red-900' : 'border-teal-200 bg-teal-50 text-teal-900'}`}>{notice.message}</div>;
-  const brand = <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary text-primary-foreground"><Store size={24} /></span><div><p className="text-lg font-semibold tracking-tight">Norður <span className="text-primary">POS</span></p><p className="text-xs text-muted-foreground">{t.local}</p></div></div>;
+  const brand = <div className="flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary text-primary-foreground"><Store size={24} /></span><div><p className="text-lg font-semibold tracking-tight">Skaga <span className="text-primary">Kassi</span></p><p className="text-xs text-muted-foreground">{t.local}</p></div></div>;
   const save = () => request(async () => apply(await api.saveSettings(draft)), t.saved);
   const canAdvance = () => {
     if (steps[step] === 'business') return !!draft.business.name.trim();

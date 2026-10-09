@@ -14,7 +14,7 @@ import { toast } from 'sonner';
 export function AuthDialog() {
   const { authOpen, setAuthOpen, t, language, session, workspace, employee, pendingInvitations, loading, refresh, recovery } = useWorkspace();
   const navigate = useNavigate();
-  const [businessName, setBusinessName] = useState('Norður Verslun');
+  const [businessName, setBusinessName] = useState('Skaga Verslun');
   const [busy, setBusy] = useState(false);
   const setup = !!session && !workspace && !employee && !loading && !recovery;
   const awaiting = setup && pendingInvitations.length > 0;

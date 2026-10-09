@@ -1,4 +1,4 @@
-# Norður POS — Windows foundation
+# Skaga Kassi — Windows foundation
 
 ## Delivery boundary
 

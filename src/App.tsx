@@ -23,7 +23,7 @@ function KeyboardNavigation() {
 }
 const wrap=(page:React.ReactNode)=><WorkspaceLayout>{page}</WorkspaceLayout>;
 export default function App() {
- useEffect(()=>{document.documentElement.classList.toggle('dark',localStorage.getItem('nordur-dark')==='true');document.title='Norður POS · Your store, in good hands';},[]);
+ useEffect(()=>{document.documentElement.classList.toggle('dark',localStorage.getItem('nordur-dark')==='true');document.title='Skaga Kassi · Your store, in good hands';},[]);
  return <TooltipProvider><BrowserRouter><WorkspaceProvider><KeyboardNavigation/><Routes>
  <Route path="/" element={wrap(<Index/>)}/><Route path="/pos" element={wrap(<POS/>)}/><Route path="/products" element={wrap(<Catalog/>)}/><Route path="/inventory" element={wrap(<Catalog inventory/>)}/><Route path="/sales" element={wrap(<Sales/>)}/><Route path="/customers" element={wrap(<Customers/>)}/><Route path="/reports" element={wrap(<Reports/>)}/><Route path="/settings" element={wrap(<Settings/>)}/>
  <Route path="/employees" element={wrap(<Employees/>)}/><Route path="/join/:inviteId" element={<JoinEmployee/>}/>

@@ -22,9 +22,9 @@
     "perMachine": false,
     "runAfterFinish": true
   },
-  "productName": "Norður POS",
+  "productName": "Skaga Kassi",
   "win": {
-    "artifactName": "NordurPOS-Setup-${version}-x64.${ext}",
+    "artifactName": "SkagaKassi-Test-Setup-${version}-x64.${ext}",
     "target": [
       {
         "arch": [

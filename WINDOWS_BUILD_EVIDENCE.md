@@ -40,3 +40,13 @@ This proves the selected embedded runtime supports the SQLite/authentication/fin
 - No retained/public application download was created by the isolated build action. Artifact retention/export must be established before distribution. No fabricated link is shown.
 
 The manually triggered Windows CI workflow can generate and retain an **unverified candidate artifact** for an authorized acceptance tester. Public store-owner distribution remains gated on a retained, authenticated signed artifact and recorded clean-machine/hardware acceptance results.
+
+## Skaga Kassi 0.1.1 test candidate
+
+- Visible web/native/mobile branding and NSIS product name changed to **Skaga Kassi**. Planned filename: `SkagaKassi-Test-Setup-0.1.1-x64.exe`; this is not proof of artifact delivery.
+- Compatibility identifiers remain unchanged: `com.nordurpos.desktop`, `%APPDATA%\NordurPOS\pos.db`, `nordur-pos` protocol, preload bridge and browser preference keys. Existing business data and historical documents are not renamed.
+- Type checking passed after branding/packaging changes.
+- The production build action **timed out during snapshot setup**. No successful 0.1.1 Electron probe, regression-test execution, NSIS artifact or SHA-256 is claimed. No build logs were available from the server-log query.
+- Artifact retention/public download remains **BLOCKED**: project-scoped tools cannot access the external isolated build-snapshot directory, and this attempt produced no accessible artifact. The old 0.1.0 checksum above must not be used for 0.1.1.
+- A successful Windows packaging run now generates `release/windows-test-release.json` with actual byte size, version, SHA-256, build time and explicit unverified acceptance statuses. Windows CI retains it together with the actual `.exe` and `.sha256` for 14 days; the workflow has not been executed in this turn.
+- Test downloads may be offered to acceptance testers once an actual artifact is retained; full production/hardware approval is not claimed or required merely to label a release as a test candidate. Publisher signing, clean installation, offline reboot, physical hardware and update/uninstall preservation still need independent Windows acceptance evidence.

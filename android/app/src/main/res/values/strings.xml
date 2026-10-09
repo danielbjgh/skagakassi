@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">Norður POS</string>
-    <string name="title_activity_main">Norður POS</string>
+    <string name="app_name">Skaga Kassi</string>
+    <string name="title_activity_main">Skaga Kassi</string>
     <string name="package_name">com.example.norurpos</string>
     <string name="custom_url_scheme">com.example.norurpos</string>
 </resources>

@@ -1,4 +1,4 @@
-# Norður POS — mandatory Windows production specification
+# Skaga Kassi — mandatory Windows production specification
 
 **Status: required target architecture, not an implementation or certification claim.**
 

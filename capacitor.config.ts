@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.example.norurpos',
-  appName: 'Norður POS',
+  appName: 'Skaga Kassi',
   webDir: 'dist'
 };
 

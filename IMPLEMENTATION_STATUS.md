@@ -1,4 +1,4 @@
-# Norður POS — implementation and verification status
+# Skaga Kassi — implementation and verification status
 
 ## Authoritative production requirements
 
@@ -167,3 +167,7 @@ Executed `public.pos_staff_verification()` in rollback-isolated PostgreSQL fixtu
 Existing POS/VAT backend regression suite was rerun and retained its documented results; partial refunds, split payments and shift reconciliation remain unimplemented, and receipt-printing acceptance remains unverified. Zero test accounts and test invitations remained after rollback; all 15 public application tables have RLS.
 
 Project-wide TypeScript check: PASS. Vite production build after employee implementation: PASS. Browser signup/email delivery/interaction acceptance has not been executed, so no end-to-end browser PASS is claimed. This does not change any Windows acceptance status.
+
+## Current rebranding and delivery status
+
+**Skaga Kassi 0.1.1** branding/configuration is implemented without changing persisted identities or data locations. Type checking passed. The new production build attempt timed out during verification snapshot setup; the prior 0.1.0 build evidence is historical only. No 0.1.1 installer, checksum, retained download or Windows acceptance is claimed. See [WINDOWS_BUILD_EVIDENCE.md](./WINDOWS_BUILD_EVIDENCE.md).
