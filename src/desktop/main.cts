@@ -63,12 +63,12 @@ function registerCommands() {
   });
   handle('desktop:touch', () => store.touchSession());
   handle('desktop:setup', async (input: DesktopSetup) => { approveDirectory(input.settings); const state = store.setup(input); void autoOpenDisplay(state); return state; });
-  handle('desktop:login', async (username: string, password: string) => { const state = store.login(username, password); await autoOpenDisplay(state); return state; });
+  handle('desktop:login', async (username: string, password: string) => { const state = store.login(username, password); void autoOpenDisplay(state); return state; });
   handle('desktop:logout', () => { closeDisplay(); return store.logout(); });
   handle('desktop:settings', async (settings: DesktopSettings) => {
     approveDirectory(settings);
     const state = store.saveSettings(settings);
-    await autoOpenDisplay(state);
+    void autoOpenDisplay(state);
     return state;
   });
   handle('desktop:backup', () => store.backup());
