@@ -42,7 +42,7 @@ export const settingsSchema = z.object({
   inventory: z.object({ allowNegativeStock: z.boolean() }).strict().default({ allowNegativeStock: false }),
   receipt: z.object({ header: text(2000), footer: text(2000), logo: logoSchema }).strict(),
   register: z.object({ name: requiredText(80) }).strict(),
-  hardware: z.object({ scanner: z.boolean(), printer: z.boolean(), printerName: text(300), drawer: z.boolean(), customerDisplay: z.boolean(), displayId: z.number().int().nullable(), terminal: z.boolean() }).strict(),
+  hardware: z.object({ scanner: z.boolean(), printer: z.boolean(), printerName: text(300), drawer: z.boolean(), customerDisplay: z.boolean(), displayId: z.number().int().nullable(), terminal: z.boolean(), displayFullscreen: z.boolean().default(true), displayAutoOpen: z.boolean().default(true), displayWelcome: text(300).default('Velkomin!'), displayThankYou: text(300).default('Takk fyrir viðskiptin!'), displayCompletedSeconds: z.number().int().min(2).max(120).default(10), displayFontSize: z.number().int().min(18).max(48).default(26) }).strict(),
   backup: z.object({ directory: text(2048), automatic: z.boolean(), retention: z.number().int().min(1).max(365) }).strict(),
   security: z.object({ idleMinutes: z.number().int().min(1).max(120) }).strict(),
 }).strict();

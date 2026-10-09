@@ -7,7 +7,7 @@ export interface DesktopSettings {
   inventory?: { allowNegativeStock: boolean };
   receipt: { header: string; footer: string; logo: string };
   register: { name: string };
-  hardware: { scanner: boolean; printer: boolean; printerName: string; drawer: boolean; customerDisplay: boolean; displayId: number | null; terminal: boolean };
+  hardware: { scanner: boolean; printer: boolean; printerName: string; drawer: boolean; customerDisplay: boolean; displayId: number | null; terminal: boolean; displayFullscreen?: boolean; displayAutoOpen?: boolean; displayWelcome?: string; displayThankYou?: string; displayCompletedSeconds?: number; displayFontSize?: number };
   backup: { directory: string; automatic: boolean; retention: number };
   security: { idleMinutes: number };
 }
@@ -23,6 +23,7 @@ export interface DesktopState {
   lastBackup?: string | null;
 }
 export interface DesktopSetup { settings: DesktopSettings; administrator: { name: string; username: string; password: string } }
+export interface CustomerDisplayInput { phase: 'cart' | 'payment'; lines: { productId: string; quantity: number; version: number }[] }
 export interface DesktopAPI {
   getState(): Promise<DesktopState>;
   retail(command: LocalRetailCommand): Promise<LocalRetailResult>;
@@ -40,6 +41,8 @@ export interface DesktopAPI {
   printSale(saleId: string): Promise<void>;
   screens(): Promise<{ id: number; label: string; primary: boolean; width: number; height: number }[]>;
   testDisplay(draft?: DesktopSettings): Promise<void>;
+  openDisplay(): Promise<void>;
+  updateDisplay(input: CustomerDisplayInput): Promise<void>;
   closeDisplay(): Promise<void>;
 }
 declare global { interface Window { nordurDesktop?: DesktopAPI } }

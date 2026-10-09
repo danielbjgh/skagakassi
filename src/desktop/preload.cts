@@ -18,6 +18,8 @@ const api: DesktopAPI = {
   printSale: saleId => ipcRenderer.invoke('desktop:print-sale', saleId),
   screens: () => ipcRenderer.invoke('desktop:screens'),
   testDisplay: draft => ipcRenderer.invoke('desktop:display-test', draft),
+  openDisplay: () => ipcRenderer.invoke('desktop:display-open'),
+  updateDisplay: input => ipcRenderer.invoke('desktop:display-update', input),
   closeDisplay: () => ipcRenderer.invoke('desktop:display-close'),
 };
 contextBridge.exposeInMainWorld('nordurDesktop', Object.freeze(api));

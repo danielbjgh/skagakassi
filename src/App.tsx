@@ -13,6 +13,7 @@ import Employees from '@/pages/Employees';
 import JoinEmployee from '@/pages/JoinEmployee';
 import Reports from '@/pages/Reports';
 import Settings from '@/pages/Settings';
+import Suppliers from '@/pages/Suppliers';
 import PlannedModule from '@/pages/PlannedModule';
 import AuthCallback from '@/pages/AuthCallback';
 import NotFound from '@/pages/NotFound';
@@ -27,7 +28,8 @@ export default function App() {
  return <TooltipProvider><BrowserRouter><WorkspaceProvider><KeyboardNavigation/><Routes>
  <Route path="/" element={wrap(<Index/>)}/><Route path="/pos" element={wrap(<POS/>)}/><Route path="/products" element={wrap(<Catalog/>)}/><Route path="/inventory" element={wrap(<Catalog inventory/>)}/><Route path="/sales" element={wrap(<Sales/>)}/><Route path="/customers" element={wrap(<Customers/>)}/><Route path="/reports" element={wrap(<Reports/>)}/><Route path="/settings" element={wrap(<Settings/>)}/>
  <Route path="/employees" element={wrap(<Employees/>)}/><Route path="/join/:inviteId" element={<JoinEmployee/>}/>
- {['purchasing','suppliers','registers','expenses'].map(path=><Route key={path} path={'/'+path} element={wrap(<PlannedModule/>)}/>)}
+ <Route path="/suppliers" element={wrap(<Suppliers/>)}/>
+ {['purchasing','registers','expenses'].map(path=><Route key={path} path={'/'+path} element={wrap(<PlannedModule/>)}/>)}
  <Route path="/auth/callback" element={<AuthCallback/>}/><Route path="/reset-password" element={<AuthCallback/>}/><Route path="*" element={<NotFound/>}/>
  </Routes><Toaster richColors position="bottom-right"/></WorkspaceProvider></BrowserRouter></TooltipProvider>;
 }

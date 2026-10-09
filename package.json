@@ -83,12 +83,12 @@
   "name": "nordur-pos",
   "private": true,
   "scripts": {
-    "build": "vite build && tsc -p tsconfig.desktop.json && node --test .desktop-build/desktop/local-store.test.cjs .desktop-build/desktop/retail-store.test.cjs && node .desktop-build/desktop/verify-windows.cjs",
+    "build": "vite build && tsc -p tsconfig.desktop.json && node --test .desktop-build/desktop/local-store.test.cjs .desktop-build/desktop/retail-store.test.cjs .desktop-build/desktop/customer-display.test.cjs && node .desktop-build/desktop/verify-windows.cjs",
     "build:desktop": "vite build && tsc -p tsconfig.desktop.json",
     "build:dev": "vite build --mode development",
     "dev": "vite",
     "lint": "eslint .",
-    "package:windows": "npm run build:desktop && node --test .desktop-build/desktop/local-store.test.cjs .desktop-build/desktop/retail-store.test.cjs && node .desktop-build/desktop/verify-windows.cjs --require-windows",
+    "package:windows": "npm run build:desktop && node --test .desktop-build/desktop/local-store.test.cjs .desktop-build/desktop/retail-store.test.cjs .desktop-build/desktop/customer-display.test.cjs && node .desktop-build/desktop/verify-windows.cjs --require-windows",
     "preview": "vite preview"
   },
   "type": "module",

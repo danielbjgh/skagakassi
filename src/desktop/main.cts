@@ -4,6 +4,9 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { LocalStore, settingsSchema } from './local-store.cjs';
 import { saleReceiptHtml } from './receipt-html.cjs';
+import { CustomerDisplay } from './customer-display.cjs';
+import type { CustomerDisplayInput } from '../lib/desktop-api.js';
+import type { LocalRetailCommand } from '../lib/local-retail.js';
 import type { DesktopSettings, DesktopSetup } from '../lib/desktop-api.js';
 
 protocol.registerSchemesAsPrivileged([{ scheme: 'nordur-pos', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true } }]);
@@ -15,6 +18,7 @@ let store: LocalStore;
 let backupTimer: ReturnType<typeof setInterval> | undefined;
 let shuttingDown = false;
 const approvedDirectories = new Set<string>();
+const liveDisplay = new CustomerDisplay();
 const securePreferences = { contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true };
 const escape = (value: string) => value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]!));
 const csp = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
@@ -33,22 +37,38 @@ function approveDirectory(settings: DesktopSettings) {
   const existing = store.getState().settings?.backup.directory;
   if (settings.backup.directory && settings.backup.directory !== existing && !approvedDirectories.has(settings.backup.directory)) throw new Error('Veldu afritamöppu með möppuvalinu.');
 }
-function closeDisplay() { if (displayWindow && !displayWindow.isDestroyed()) displayWindow.close(); displayWindow = null; testDisplayId = null; }
+function closeDisplay() { liveDisplay.close(); if (displayWindow && !displayWindow.isDestroyed()) displayWindow.close(); displayWindow = null; testDisplayId = null; }
+async function autoOpenDisplay(state: ReturnType<LocalStore['getState']>) {
+  closeDisplay();
+  if (!state.user || !state.settings?.hardware.customerDisplay || state.settings.hardware.displayAutoOpen === false) return;
+  try { await liveDisplay.open(state.settings); }
+  catch (error) { console.warn('[customer-display] Automatic opening failed', error); if (mainWindow) void dialog.showMessageBox(mainWindow, { type: 'warning', message: 'Viðskiptavinaskjár opnaðist ekki. Sala er áfram tiltæk.', detail: error instanceof Error ? error.message : String(error) }); }
+}
 function registerCommands() {
   const handle = (channel: string, action: (...args: any[]) => unknown) => ipcMain.handle(channel, async (event, ...args) => {
     if (!mainWindow || event.sender !== mainWindow.webContents || event.senderFrame !== mainWindow.webContents.mainFrame || !event.senderFrame.url.startsWith('nordur-pos://app/')) throw new Error('Óheimill aðgangur.');
     return action(...args);
   });
   handle('desktop:state', () => { const state = store.getState(); if (state.initialized && !state.user) closeDisplay(); return state; });
-  handle('desktop:retail', command => store.retail(command));
+  handle('desktop:retail', async (command: LocalRetailCommand) => {
+    let result;
+    try { result = store.retail(command); }
+    catch (error) { const settings = store.getState().settings; if (settings) void liveDisplay.cancelPayment(settings).catch(displayError => console.warn('[customer-display] Recovery failed', displayError)); throw error; }
+    if (command.type === 'sale.checkout' && result.documentId) {
+      const sale = result.data.sales.find(s => s.id === result.documentId);
+      const settings = store.getState().settings;
+      if (sale && settings) void liveDisplay.completed(settings, sale).catch(error => console.warn('[customer-display] Completed sale display failed; sale remains committed', error));
+    }
+    return result;
+  });
   handle('desktop:touch', () => store.touchSession());
-  handle('desktop:setup', (input: DesktopSetup) => { approveDirectory(input.settings); return store.setup(input); });
-  handle('desktop:login', (username: string, password: string) => store.login(username, password));
+  handle('desktop:setup', async (input: DesktopSetup) => { approveDirectory(input.settings); const state = store.setup(input); void autoOpenDisplay(state); return state; });
+  handle('desktop:login', async (username: string, password: string) => { const state = store.login(username, password); await autoOpenDisplay(state); return state; });
   handle('desktop:logout', () => { closeDisplay(); return store.logout(); });
-  handle('desktop:settings', (settings: DesktopSettings) => {
+  handle('desktop:settings', async (settings: DesktopSettings) => {
     approveDirectory(settings);
     const state = store.saveSettings(settings);
-    closeDisplay();
+    await autoOpenDisplay(state);
     return state;
   });
   handle('desktop:backup', () => store.backup());
@@ -121,6 +141,8 @@ function registerCommands() {
     window.on('closed', () => { if (displayWindow === window) { displayWindow = null; testDisplayId = null; } });
     await window.loadURL(`data:text/html;charset=utf-8,${encodeURIComponent(`<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><style>body{font:24px 'Segoe UI',sans-serif;background:#f4f7f5;color:#16424a;padding:6vw}h1{font-size:56px}article{background:white;padding:32px;border-radius:24px;max-width:900px}p{display:flex;justify-content:space-between}small{font-size:17px}</style><small>PRUFUGÖGN — engin sala, birgðafærsla eða greiðsla</small><h1>${escape(settings.business.name)}</h1><article><p><span>Nýmjólk 1L</span><strong>349 kr.</strong></p><p><span>Kaffi</span><strong>1.499 kr.</strong></p><hr><p><span>VSK innifalinn (11% / 24%)</span><strong>325 kr.</strong></p><p><span>Samtals</span><strong>1.848 kr.</strong></p></article><p>ÁÐÉÍÓÚÝÞÆÖ · áðéíóúýþæö</p><small>Prófunarskjár; ekki tengdur kassasölum. Lokaðu úr stillingum gjaldkera.</small>`)}`);
   });
+  handle('desktop:display-open', async () => { const settings = configuration(); closeDisplay(); await liveDisplay.open(settings); });
+  handle('desktop:display-update', async (input: CustomerDisplayInput) => { const settings = configuration(); if (!settings.hardware.customerDisplay) return; const products = store.retail({ type: 'list' }).data.products; await liveDisplay.update(settings, products, input); });
   handle('desktop:display-close', () => { store.authorizeConfiguration(); closeDisplay(); });
 }
 
@@ -147,7 +169,7 @@ else {
     mainWindow = new BrowserWindow({ width: 1360, height: 900, minWidth: 760, minHeight: 620, backgroundColor: '#f4f7f5', autoHideMenuBar: true, webPreferences: { ...securePreferences, preload: path.join(__dirname, 'preload.cjs'), devTools: !app.isPackaged } });
     restrictWindow(mainWindow);
     mainWindow.on('closed', () => { mainWindow = null; closeDisplay(); });
-    screen.on('display-removed', (_event, display) => { if (displayWindow && testDisplayId === display.id) { closeDisplay(); dialog.showMessageBox({ type: 'warning', message: 'Viðskiptavinaskjár er ekki tiltækur.', detail: 'Aðalskjár og staðbundin gögn eru áfram tiltæk. Veldu skjá aftur þegar hann er tengdur.' }); } });
+    screen.on('display-removed', (_event, display) => { if (liveDisplay.removed(display.id) || (displayWindow && testDisplayId === display.id)) { closeDisplay(); dialog.showMessageBox({ type: 'warning', message: 'Viðskiptavinaskjár er ekki tiltækur.', detail: 'Aðalskjár og staðbundin gögn eru áfram tiltæk. Veldu skjá aftur þegar hann er tengdur.' }); } });
     await mainWindow.loadURL('nordur-pos://app/index.html');
     const scheduledBackup = () => store.runScheduledBackup().catch(error => { console.error('[desktop] Scheduled backup failed', error); if (mainWindow) dialog.showMessageBox(mainWindow, { type: 'warning', message: 'Sjálfvirk afritun mistókst.', detail: 'Athugaðu afritamöppu, aðgang og laust diskpláss. Upprunalegur gagnagrunnur var ekki yfirskrifaður.' }); });
     void scheduledBackup();
